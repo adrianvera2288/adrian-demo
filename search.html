@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse Pals · Find a Verse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search.html">
+  <header id="nav"></header>
+  <main class="page">
+    <div class="page-head">
+      <h1>Find a <span class="squiggle" style="--hl:var(--sky)">Verse</span></h1>
+      <p>Type a word like “kind” or “brave”, or tap a topic below.</p>
+    </div>
+
+    <form class="searchbox" id="form" role="search">
+      <input id="q" type="search" maxlength="100" placeholder="What do you want to find?" aria-label="Search the Bible" autocomplete="off">
+      <button class="btn sky" type="submit">Go!</button>
+    </form>
+    <div class="row center" id="topics" style="margin-bottom:1.6rem"></div>
+
+    <div id="out"></div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

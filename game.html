@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse Pals · Play &amp; Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="game.html">
+  <header id="nav"></header>
+  <main class="page">
+    <section id="pick">
+      <div class="page-head">
+        <h1>Verse <span class="squiggle" style="--hl:var(--mint)">Typer</span></h1>
+        <p>Pick a verse, then pick how to play. Type it, tap it, or try to remember it. Earn up to 3 stars each time!</p>
+      </div>
+      <div id="verses" class="grid verse-pick"><div class="loading" style="grid-column:1/-1">Gathering verses…</div></div>
+    </section>
+
+    <section id="modes" hidden></section>
+    <section id="board" hidden></section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

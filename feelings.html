@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse Pals · How Do You Feel?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="feelings.html">
+  <header id="nav"></header>
+  <main class="page">
+    <div class="page-head">
+      <h1>How do you <span class="squiggle" style="--hl:var(--coral);color:#fff">feel</span> today?</h1>
+      <p>Every feeling is okay. Tap one and God's Word has something for you.</p>
+    </div>
+
+    <div class="feels" id="feels"></div>
+    <div id="answer" aria-live="polite" style="margin-top:1.8rem"></div>
+
+    <section class="card" style="margin-top:3rem;text-align:center;--sh:var(--sun)">
+      <h2 style="font-size:2rem">🍯 The Surprise Verse Jar</h2>
+      <p class="muted">Not sure how you feel? Shake the jar and pull out a surprise!</p>
+      <button class="jar" id="jar" aria-label="Pull a surprise verse from the jar">🫙</button>
+      <div id="slip"></div>
+    </section>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/feelings.js"></script>
+</body>
+</html>

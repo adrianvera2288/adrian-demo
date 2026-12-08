@@ -3,109 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Verse of the Day</title>
-  <meta name="description" content="Today's Verse of the Day from the Berean Standard Bible, powered by YouVersion Platform.">
+  <title>Verse Pals · Today's Verse</title>
+  <meta name="description" content="A fun Bible verse place for kids: verse of the day, verse art, games and stickers.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <!-- Decorative flowers -->
-  <svg class="defs" width="0" height="0" aria-hidden="true">
-    <defs>
-      <g id="bloom">
-        <g class="petals">
-          <ellipse cx="0" cy="-26" rx="12" ry="26"/>
-          <ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate(60)"/>
-          <ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate(120)"/>
-          <ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate(180)"/>
-          <ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate(240)"/>
-          <ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate(300)"/>
-        </g>
-        <circle class="heart" r="9"/>
-      </g>
-      <g id="daisy">
-        <g class="petals">
-          <ellipse cx="0" cy="-20" rx="5" ry="14"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(36)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(72)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(108)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(144)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(180)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(216)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(252)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(288)"/>
-          <ellipse cx="0" cy="-20" rx="5" ry="14" transform="rotate(324)"/>
-        </g>
-        <circle class="heart" r="8"/>
-      </g>
-      <path id="leaf" d="M0 0 C 14 -14 14 -40 0 -58 C -14 -40 -14 -14 0 0Z"/>
-    </defs>
-  </svg>
+<body data-page="index.html">
+  <header id="nav"></header>
 
-  <div class="garden tl" aria-hidden="true">
-    <svg viewBox="0 0 300 300">
-      <g class="stem"><path d="M-10 310 C 60 220 40 120 150 60" /><path d="M-10 250 C 40 190 90 200 120 150"/></g>
-      <use href="#leaf" class="leaf" transform="translate(70 200) rotate(60)"/>
-      <use href="#leaf" class="leaf" transform="translate(95 130) rotate(10)"/>
-      <use href="#leaf" class="leaf" transform="translate(40 250) rotate(95) scale(.8)"/>
-      <use href="#bloom" class="b1" transform="translate(150 70) scale(1.5)"/>
-      <use href="#daisy" class="b2" transform="translate(60 110) scale(1)"/>
-      <use href="#bloom" class="b3" transform="translate(115 165) scale(.8)"/>
-      <use href="#daisy" class="b4" transform="translate(25 190) scale(.7)"/>
-    </svg>
-  </div>
-  <div class="garden tr" aria-hidden="true">
-    <svg viewBox="0 0 300 300">
-      <g class="stem"><path d="M-10 310 C 60 220 40 120 150 60" /><path d="M-10 250 C 40 190 90 200 120 150"/></g>
-      <use href="#leaf" class="leaf" transform="translate(70 200) rotate(60)"/>
-      <use href="#leaf" class="leaf" transform="translate(95 130) rotate(10)"/>
-      <use href="#leaf" class="leaf" transform="translate(40 250) rotate(95) scale(.8)"/>
-      <use href="#daisy" class="b1" transform="translate(150 70) scale(1.5)"/>
-      <use href="#bloom" class="b2" transform="translate(60 110) scale(1)"/>
-      <use href="#daisy" class="b3" transform="translate(115 165) scale(.9)"/>
-      <use href="#bloom" class="b4" transform="translate(25 190) scale(.6)"/>
-    </svg>
-  </div>
-  <div class="garden bl" aria-hidden="true">
-    <svg viewBox="0 0 300 300">
-      <g class="stem"><path d="M-10 310 C 60 220 40 120 150 60" /><path d="M-10 250 C 40 190 90 200 120 150"/></g>
-      <use href="#leaf" class="leaf" transform="translate(70 200) rotate(60)"/>
-      <use href="#leaf" class="leaf" transform="translate(95 130) rotate(10)"/>
-      <use href="#daisy" class="b1" transform="translate(150 70) scale(1.4)"/>
-      <use href="#bloom" class="b2" transform="translate(60 110) scale(.9)"/>
-      <use href="#daisy" class="b3" transform="translate(115 165) scale(.8)"/>
-    </svg>
-  </div>
-  <div class="garden br" aria-hidden="true">
-    <svg viewBox="0 0 300 300">
-      <g class="stem"><path d="M-10 310 C 60 220 40 120 150 60" /><path d="M-10 250 C 40 190 90 200 120 150"/></g>
-      <use href="#leaf" class="leaf" transform="translate(70 200) rotate(60)"/>
-      <use href="#leaf" class="leaf" transform="translate(95 130) rotate(10)"/>
-      <use href="#bloom" class="b1" transform="translate(150 70) scale(1.4)"/>
-      <use href="#daisy" class="b2" transform="translate(60 110) scale(.9)"/>
-      <use href="#bloom" class="b3" transform="translate(115 165) scale(.7)"/>
-    </svg>
-  </div>
+  <main class="page">
+    <div class="hello">
+      <h1 id="greet">Hello, friend!</h1>
+      <p>Here is your special Bible verse for today.</p>
+    </div>
 
-  <main>
-    <p class="eyebrow">Verse of the Day</p>
-    <h1 class="script" id="reference">&nbsp;</h1>
-    <div class="divider" aria-hidden="true"><span></span><i>✿</i><span></span></div>
+    <section class="card votd pop" id="votd" aria-live="polite">
+      <div class="loading" style="grid-column:1/-1">Getting today's verse…</div>
+    </section>
 
-    <blockquote id="verse" class="verse loading" aria-live="polite">
-      <span class="shimmer"></span><span class="shimmer"></span><span class="shimmer short"></span>
-    </blockquote>
-
-    <p class="date" id="date"></p>
-    <p class="attribution" id="attribution">Berean Standard Bible</p>
+    <section class="tiles grid cols" aria-label="Things to do">
+      <a class="tile" href="search.html" style="--bg:#d8efff"><div class="big">🔎</div><h3>Find a Verse</h3><p>Looking for a verse about kindness or being brave? Search!</p></a>
+      <a class="tile" href="art.html" style="--bg:#ffe0f0"><div class="big">🎨</div><h3>Verse Art</h3><p>Colorful pictures that go with Bible verses.</p></a>
+      <a class="tile" href="game.html" style="--bg:#d1f7ea"><div class="big">⌨️</div><h3>Play &amp; Learn</h3><p>Type, tap and remember verses. Earn stars!</p></a>
+      <a class="tile" href="feelings.html" style="--bg:#ffdad6"><div class="big">😊</div><h3>How Do You Feel?</h3><p>Pick a feeling and get a verse made for it.</p></a>
+      <a class="tile" href="stickers.html" style="--bg:#e7dcff"><div class="big">⭐</div><h3>My Stickers</h3><p>See every sticker and star you have won.</p></a>
+      <a class="tile" href="versions.html" style="--bg:#fff0bd"><div class="big">📖</div><h3>Pick a Bible</h3><p>Read verses in words that feel right for you.</p></a>
+    </section>
   </main>
 
-  <footer>
-    Powered by <a href="https://developers.youversion.com/overview" target="_blank" rel="noopener">YouVersion Platform</a>
-  </footer>
-
-  <script src="app.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
