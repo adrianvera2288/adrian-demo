@@ -228,7 +228,9 @@ footer a { color: var(--ink); }
 .feel:hover { transform: translateY(-4px) rotate(-2deg); }
 .feel.on { outline: 5px solid var(--ink); outline-offset: 3px; }
 .jar { font-size: 6rem; line-height: 1; background: none; border: none; cursor: pointer; }
-.jar:hover { animation: wiggle .5s infinite; }
+.jar { transition: transform .15s; }
+.jar:hover { transform: scale(1.12) rotate(-6deg); }
+.jar.shake { animation: wiggle .5s; }
 .slip { background: #fff9d9; border: 3px dashed var(--ink); border-radius: 16px; padding: 1.2rem; margin-top: 1rem; }
 
 /* ---------- Stickers ---------- */

@@ -41,16 +41,17 @@
       $("[data-say]", answer).addEventListener("click", (ev) => speak(`${p.reference}. ${p.content}`, ev.currentTarget));
       award("feelings");
       answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch { answer.innerHTML = `<div class="empty"><div class="big">🌧️</div><p class="muted">Couldn't get a verse. Try again!</p></div>`; }
+    } catch (err) { answer.innerHTML = VP.errorHtml(err, "a verse"); }
   });
 
-  $("#jar").addEventListener("click", async () => {
+  $("#jar").addEventListener("click", async (ev) => {
+    const jarEl = ev.currentTarget; jarEl.classList.remove("shake"); void jarEl.offsetWidth; jarEl.classList.add("shake");
     slip.innerHTML = `<div class="loading">Pulling out a slip…</div>`;
     try {
       const p = await passage(pick(JAR));
       slip.innerHTML = `<div class="slip pop">${verseCard(p, "c")}</div>`;
       $("[data-say]", slip).addEventListener("click", (ev) => speak(`${p.reference}. ${p.content}`, ev.currentTarget));
       award("jar");
-    } catch { slip.innerHTML = `<p class="muted">The jar is stuck! Try again.</p>`; }
+    } catch (err) { slip.innerHTML = err.busy ? `<p class="muted">🐝 Lots of friends are here! Try the jar again in a few minutes.</p>` : `<p class="muted">The jar is stuck! Try again.</p>`; }
   });
 })();

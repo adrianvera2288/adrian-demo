@@ -10,7 +10,7 @@
   // Keep results gentle for little readers: skip very long verses and Song of Solomon.
   const SKIP_BOOKS = new Set(["SNG"]);
   const MAX_WORDS = 45;
-  const MAX_SHOWN = 8;
+  const MAX_SHOWN = 6;
 
   const out = $("#out"), q = $("#q");
   $("#topics").innerHTML = TOPICS.map(([e, t, c]) => `<button class="pill" style="--c:${c}" data-t="${esc(t)}">${e} ${esc(t)}</button>`).join("");
@@ -31,16 +31,18 @@
       if (mine !== token) return;
       award("detective");
       const refs = (res.verses || []).map((v) => v.reference).filter((r) => !SKIP_BOOKS.has(r.split(".")[0]));
-      const texts = await Promise.all(refs.slice(0, 14).map((r) => passage(r).catch(() => null)));
+      let lastErr = null;
+      const texts = await Promise.all(refs.slice(0, 8).map((r) => passage(r).catch((e) => { lastErr = e; return null; })));
+      if (!texts.some(Boolean) && refs.length && lastErr) throw lastErr;
       if (mine !== token) return;
       const verses = texts.filter((p) => p && p.content.split(/\s+/).length <= MAX_WORDS).slice(0, MAX_SHOWN);
-      const imgs = await Promise.all((res.images || []).slice(0, 8).map((i) => imageRecord(i.id).catch(() => null)));
+      const imgs = await Promise.all((res.images || []).slice(0, 6).map((i) => imageRecord(i.id).catch(() => null)));
       if (mine !== token) return;
       render(term, res, verses, imgs.filter(Boolean));
     } catch (err) {
       console.error(err);
       if (mine !== token) return;
-      out.innerHTML = `<div class="empty"><div class="big">🌧️</div><h2>Hmm, that didn't work.</h2><p class="muted">${err.status === 429 ? "Lots of people are searching. Wait a moment and try again!" : "Try a different word, or check the internet."}</p></div>`;
+      out.innerHTML = VP.errorHtml(err, "results");
     }
   }
 

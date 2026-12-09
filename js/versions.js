@@ -17,7 +17,7 @@
     list.innerHTML = `<div class="loading" style="grid-column:1/-1">Opening the Bibles…</div>`;
     const results = await Promise.all(Versions.list.map(async (v) => {
       try { const p = await api(`/bibles/${v.id}/passages/${SAMPLE}`); return [v, p.content, false]; }
-      catch { return [v, "", true]; } // e.g. license not accepted for this app yet
+      catch (e) { return [v, e.busy ? "🐝 Busy right now. Try again in a few minutes." : "", !e.busy]; } // 403/404: license not accepted for this app yet
     }));
     list.innerHTML = results.map((r) => card(...r)).join("");
     list.onclick = (e) => {

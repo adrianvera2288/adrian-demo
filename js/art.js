@@ -16,9 +16,11 @@
     if (!append) { topic = t; next = null; shown = []; gal.innerHTML = ""; msg.innerHTML = `<div class="loading">Painting the gallery…</div>`; more.hidden = true; }
     document.querySelectorAll("#topics .pill").forEach((p) => p.classList.toggle("on", p.dataset.t === topic));
     try {
-      const res = await api("/search-images", { query: topic, bible_id: Versions.current().id, page_size: 12, page_token: append ? next : null });
+      const res = await api("/search-images", { query: topic, bible_id: Versions.current().id, page_size: 8, page_token: append ? next : null });
       next = res.next_page_token || null;
-      const recs = (await Promise.all((res.images || []).map((i) => imageRecord(i.id).catch(() => null)))).filter(Boolean);
+      let lastErr = null;
+      const recs = (await Promise.all((res.images || []).map((i) => imageRecord(i.id).catch((e) => { lastErr = e; return null; })))).filter(Boolean);
+      if (!recs.length && (res.images || []).length && lastErr) throw lastErr;
       if (mine !== seq) return;
       msg.innerHTML = "";
       const start = shown.length;
@@ -29,7 +31,7 @@
       more.hidden = !next;
     } catch (e) {
       console.error(e);
-      if (mine === seq) msg.innerHTML = `<div class="empty"><div class="big">🌧️</div><h2>The gallery is taking a nap.</h2><p class="muted">Try again in a moment.</p></div>`;
+      if (mine === seq) msg.innerHTML = VP.errorHtml(e, "the pictures");
     }
   }
 

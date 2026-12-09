@@ -15,7 +15,40 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (sel, root = document) => root.querySelector(sel);
 
-  /* ---------- API ---------- */
+  /* ---------- API (with a small browser cache and rate-limit handling) ---------- */
+  // The App Key has a request allowance shared by every visitor, so we cache
+  // responses in this browser for as long as the API's Cache-Control allows.
+  const CACHE_PREFIX = "vpc_";
+  const MAX_TTL = 86400;
+  function cacheGet(k) {
+    try {
+      const raw = localStorage.getItem(CACHE_PREFIX + k); if (!raw) return undefined;
+      const o = JSON.parse(raw);
+      if (Date.now() > o.exp) { localStorage.removeItem(CACHE_PREFIX + k); return undefined; }
+      return o.body;
+    } catch { return undefined; }
+  }
+  function cacheSet(k, body, secs) {
+    if (!secs || secs <= 0) return;
+    const val = JSON.stringify({ exp: Date.now() + Math.min(secs, MAX_TTL) * 1000, body });
+    try { localStorage.setItem(CACHE_PREFIX + k, val); }
+    catch { // storage full: drop our cached responses and try once more
+      try { Object.keys(localStorage).filter((x) => x.startsWith(CACHE_PREFIX)).forEach((x) => localStorage.removeItem(x)); localStorage.setItem(CACHE_PREFIX + k, val); } catch { /* give up */ }
+    }
+  }
+  const ttlFrom = (r, path) => {
+    const cc = r.headers.get("cache-control") || "";
+    const m = /max-age=(\d+)/.exec(cc);
+    if (/no-store|no-cache/.test(cc)) return 0;
+    if (m) return +m[1];
+    return path.startsWith("/search-") ? 600 : 0; // search results: reuse for 10 minutes
+  };
+
+  // A 429 from the API has no CORS headers, so the browser reports it as a failed fetch.
+  // We treat any failed fetch while online as "the API is busy" and pause briefly.
+  let busyUntil = 0;
+  function busyError() { const e = new Error("busy"); e.status = 429; e.busy = true; return e; }
+
   async function api(path, params = {}) {
     const u = new URL(API + path);
     for (const [k, v] of Object.entries(params)) {
@@ -23,10 +56,30 @@
       if (Array.isArray(v)) v.forEach((x) => u.searchParams.append(k + "[]", x));
       else u.searchParams.set(k, v);
     }
-    const r = await fetch(u, { headers: HEADERS });
+    const key = u.toString();
+    const hit = cacheGet(key);
+    if (hit !== undefined) return hit;
+    if (Date.now() < busyUntil) throw busyError();
+    let r;
+    try { r = await fetch(u, { headers: HEADERS }); }
+    catch {
+      if (navigator.onLine === false) { const e = new Error("offline"); e.offline = true; throw e; }
+      busyUntil = Date.now() + 15000;
+      throw busyError();
+    }
     if (r.status === 204) return null;
+    if (r.status === 429) { busyUntil = Date.now() + 15000; throw busyError(); }
     if (!r.ok) { const e = new Error("API " + r.status); e.status = r.status; throw e; }
-    return r.json();
+    const body = await r.json();
+    cacheSet(key, body, ttlFrom(r, path));
+    return body;
+  }
+
+  // Friendly message for a failed request (used by every page).
+  function errorHtml(err, what = "that") {
+    if (err && err.busy) return `<div class="empty"><div class="big">🐝</div><h2>Lots of friends are here right now!</h2><p class="muted">Please wait a few minutes and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+    if (err && err.offline) return `<div class="empty"><div class="big">📡</div><h2>No internet</h2><p class="muted">Check your connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+    return `<div class="empty"><div class="big">🌧️</div><h2>Oops! We couldn't get ${what}.</h2><p class="muted">Please try again in a moment.</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
   }
 
   /* ---------- Bible versions ---------- */
@@ -241,7 +294,7 @@
     $("[data-say]", box).addEventListener("click", (e) => text && speak(text, e.currentTarget));
   }
 
-  window.VP = { api, store, esc, $, Versions, passage, imageRecord, imgUrl, votd, dayOfYear, STICKERS, award, progress, totalStars, versesLearned, streak, touchToday, renderNav, refreshStats, toast, confetti, speak, openArt };
+  window.VP = { api, errorHtml, store, esc, $, Versions, passage, imageRecord, imgUrl, votd, dayOfYear, STICKERS, award, progress, totalStars, versesLearned, streak, touchToday, renderNav, refreshStats, toast, confetti, speak, openArt };
 
   document.addEventListener("DOMContentLoaded", () => { renderFooter(); renderNav(document.body.dataset.page); VP.touchToday(); award("hello"); });
 })();

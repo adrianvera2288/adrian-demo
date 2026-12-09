@@ -32,7 +32,7 @@
     } catch (err) {
       console.error(err);
       box.className = "card votd";
-      box.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🌧️</div><h2>Oops! We couldn't get the verse.</h2><p class="muted">Check the internet and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>`;
+      box.innerHTML = `<div style="grid-column:1/-1">${VP.errorHtml(err, "today's verse")}</div>`;
     }
   }
   load();
