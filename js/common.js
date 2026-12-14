@@ -154,6 +154,18 @@
     { id: "learn10", e: "🦁", n: "Brave Lion", h: "Learn 10 verses" },
     { id: "streak3", e: "🔥", n: "3-Day Streak", h: "Visit 3 days in a row" },
     { id: "streak7", e: "🚀", n: "7-Day Rocket", h: "Visit 7 days in a row" },
+    { id: "painter", e: "🖌️", n: "Master Painter", h: "Save a picture in the Art Studio" },
+    { id: "colors8", e: "🌈", n: "Color Explorer", h: "Use 8 different colors in one picture" },
+    { id: "journey", e: "🧭", n: "First Journey", h: "Finish a Bible Adventure" },
+    { id: "traveler", e: "🗺️", n: "Traveler", h: "Finish 3 Bible Adventures" },
+    { id: "worldwalker", e: "🌍", n: "World Walker", h: "Finish all 7 Bible Adventures" },
+    { id: "shepherd", e: "🐑", n: "Little Shepherd", h: "Finish The Night in Bethlehem" },
+    { id: "river", e: "🕊️", n: "River Friend", h: "Finish Jesus at the Jordan River" },
+    { id: "sailor", e: "⛵", n: "Brave Sailor", h: "Finish The Storm on the Sea" },
+    { id: "sharer", e: "🍞", n: "Super Sharer", h: "Finish A Boy's Lunch" },
+    { id: "friend", e: "🌳", n: "Tree Friend", h: "Finish The Man in the Tree" },
+    { id: "hosanna", e: "🌴", n: "Hosanna Helper", h: "Finish The Road to Jerusalem" },
+    { id: "easter", e: "🌅", n: "Easter Messenger", h: "Finish Easter Morning" },
   ];
 
   function progress() { return store.get("progress", {}); }
@@ -190,7 +202,9 @@
   const PAGES = [
     ["index.html", "Today", "☀️", "#ffc83d"],
     ["search.html", "Find a Verse", "🔎", "#4cb5ff"],
-    ["art.html", "Verse Art", "🎨", "#ff8fc7"],
+    ["art.html", "Verse Art", "🖼️", "#ff8fc7"],
+    ["studio.html", "Art Studio", "🎨", "#ff6f61"],
+    ["adventure.html", "Adventures", "🧭", "#8bd3ff"],
     ["game.html", "Play", "⌨️", "#2fd6a3"],
     ["feelings.html", "Feelings", "😊", "#ff6f61"],
     ["stickers.html", "Stickers", "⭐", "#c3a6ff"],
@@ -281,6 +295,7 @@
       <div class="row center" style="margin-top:.8rem">
         <button class="btn small sky" data-say>🔊 Read to me</button>
         <a class="btn small" href="${esc(imgUrl(rec, "full"))}" target="_blank" rel="noopener">🖼️ Big picture</a>
+        <a class="btn small pink" href="studio.html?ref=${encodeURIComponent(rec.passage_id)}">🎨 Color it</a>
         <a class="btn small mint" href="game.html?ref=${encodeURIComponent(rec.passage_id)}">⌨️ Practice</a>
       </div></div>`;
     document.body.appendChild(box);

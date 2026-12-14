@@ -20,7 +20,7 @@
 
   $("#reset").addEventListener("click", () => {
     if (!confirm("Erase all stars and stickers on this device?")) return;
-    ["stickers", "progress", "days"].forEach((k) => localStorage.removeItem("vp_" + k));
+    ["stickers", "progress", "days", "worlds", "gallery", "studioDraft"].forEach((k) => localStorage.removeItem("vp_" + k));
     render(); VP.refreshStats();
   });
 })();

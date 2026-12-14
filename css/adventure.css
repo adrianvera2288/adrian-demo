@@ -1,0 +1,65 @@
+/* Bible Adventures */
+.adv { max-width: 1000px; }
+.avatar-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.avatars { display: flex; flex-wrap: wrap; gap: .4rem; }
+.av { font-size: 1.9rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 3px solid var(--ink); background: #fff; cursor: pointer; transition: transform .1s; line-height: 1; }
+.av:hover { transform: translateY(-2px) rotate(-4deg); }
+.av.on { background: var(--sun); box-shadow: 0 4px 0 var(--ink); transform: translateY(-2px); }
+
+.journey { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; }
+.world { position: relative; text-align: left; font: inherit; color: var(--ink); background: color-mix(in srgb, var(--c) 38%, #fff); border: 3px solid var(--ink); border-radius: 24px; padding: 1.1rem 1.1rem 1rem; cursor: pointer; box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; gap: .35rem; transition: transform .12s; }
+.world:hover { transform: translateY(-4px) rotate(-1deg); }
+.world:nth-child(even):hover { transform: translateY(-4px) rotate(1deg); }
+.w-num { position: absolute; top: .7rem; right: .8rem; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; }
+.w-emoji { font-size: 3rem; line-height: 1; }
+.world b { font-family: var(--font-head); font-size: 1.3rem; line-height: 1.1; padding-right: 1.6rem; }
+.w-blurb { font-weight: 700; font-size: .92rem; color: var(--ink-soft); flex: 1; }
+.w-go { align-self: flex-start; font-family: var(--font-head); font-weight: 600; background: #fff; border: 3px solid var(--ink); border-radius: 99px; padding: .15rem .8rem; margin-top: .3rem; }
+.world.ok .w-go { background: var(--mint); }
+.journey-count { grid-column: 1 / -1; text-align: center; font-family: var(--font-head); font-size: 1.1rem; }
+.how { margin-top: 1.4rem; }
+
+/* Play view */
+.hud { display: flex; align-items: center; gap: .8rem; padding: .6rem .9rem; margin-bottom: .8rem; flex-wrap: wrap; }
+.hud-mid { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
+.hud-mid b { font-family: var(--font-head); font-size: 1.1rem; }
+.hud-mid span { font-weight: 800; color: var(--ink-soft); font-size: .95rem; }
+.progress.mini { width: 140px; height: 16px; margin: 0; }
+.screen { position: relative; border: 3px solid var(--ink); border-radius: 24px; overflow: hidden; background: #000; box-shadow: 6px 6px 0 var(--ink); aspect-ratio: 800 / 500; touch-action: none; }
+.screen canvas { width: 100%; height: 100%; display: block; }
+.flash { position: absolute; top: .8rem; left: 50%; transform: translate(-50%, -20px); opacity: 0; transition: .25s; background: #fff; border: 3px solid var(--ink); border-radius: 99px; padding: .3rem 1rem; font-family: var(--font-head); font-weight: 600; pointer-events: none; z-index: 3; white-space: nowrap; }
+.flash.show { opacity: 1; transform: translate(-50%, 0); }
+
+.dlg { position: absolute; left: 3%; right: 3%; bottom: 3%; background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: .9rem 1.1rem; box-shadow: 0 6px 0 rgba(0,0,0,.35); z-index: 5; max-height: 94%; overflow-y: auto; }
+.d-who { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; color: var(--coral); display: flex; align-items: center; gap: .4rem; }
+.d-emoji { font-size: 1.5rem; }
+.d-txt { margin: .3rem 0 .5rem; font-weight: 700; font-size: clamp(.98rem, 2.2vw, 1.15rem); line-height: 1.35; }
+.d-scroll { background: #fff7d6; border: 3px dashed #c99a3b; border-radius: 16px; padding: .6rem .9rem; margin: .4rem 0 .6rem; }
+.d-ref { font-family: var(--font-head); font-weight: 600; color: #8a5a00; }
+.d-ver { font-size: .8rem; background: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: 0 .5rem; margin-left: .3rem; color: var(--ink); }
+.d-scroll p { margin: .3rem 0 0; font-family: var(--font-head); font-size: clamp(1rem, 2.4vw, 1.25rem); line-height: 1.35; }
+.d-btns { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.d-spacer { flex: 1; }
+.d-btns-in { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+
+.finish { position: absolute; inset: 0; background: rgba(29,37,64,.6); display: grid; place-items: center; z-index: 6; padding: 1rem; overflow-y: auto; }
+.finish .card { max-width: 560px; text-align: center; }
+.finish h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.f-mem { font-family: var(--font-head); font-size: 1.2rem; background: #fff7d6; border: 3px dashed #c99a3b; border-radius: 16px; padding: .7rem 1rem; }
+.row.center { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .8rem; }
+
+/* touch controls */
+.controls { display: none; align-items: center; justify-content: space-between; margin-top: .9rem; padding: 0 .4rem; }
+@media (pointer: coarse), (max-width: 760px) { .controls { display: flex; } }
+.dpad { display: grid; grid-template: repeat(3, 58px) / repeat(3, 58px); gap: 4px; }
+.dpad button { border: 3px solid var(--ink); background: var(--sun); border-radius: 16px; font-size: 1.4rem; box-shadow: 0 4px 0 var(--ink); touch-action: none; -webkit-user-select: none; user-select: none; }
+.dpad button.down, .dpad button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.dpad .up { grid-area: 1 / 2; } .dpad .left { grid-area: 2 / 1; } .dpad .right { grid-area: 2 / 3; } .dpad .dn { grid-area: 3 / 2; }
+.btn.act { font-size: 1.3rem; padding: 1rem 1.6rem; --bg: var(--mint); }
+
+/* dialog: keep buttons reachable; on phones it becomes a bottom sheet */
+.d-btns { position: sticky; bottom: -.9rem; background: #fff; padding: .45rem 0 .1rem; }
+@media (max-width: 760px) {
+  .dlg { position: fixed; left: 8px; right: 8px; bottom: 8px; max-height: 58vh; z-index: 60; box-shadow: 0 -4px 0 rgba(0,0,0,.2), 0 6px 0 rgba(0,0,0,.35); }
+  .flash { white-space: normal; text-align: center; max-width: 90%; }
+}

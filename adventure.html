@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse Pals · Bible Adventures</title>
+  <meta name="description" content="Walk through Bible stories in seven adventure worlds for kids.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/adventure.css">
+</head>
+<body data-page="adventure.html">
+  <header id="nav"></header>
+
+  <main class="page adv">
+    <!-- Journey map: choose a world -->
+    <section id="hub">
+      <div class="page-head">
+        <h1>Bible <span class="squiggle" style="--hl:var(--sky)">Adventures</span></h1>
+        <p>Walk into seven stories about Jesus! Meet people, help out, and read the real words from the Bible along the way.</p>
+      </div>
+
+      <div class="card avatar-card" style="--sh:var(--sun)">
+        <div><h3>Choose your explorer</h3><p class="muted" style="margin:.2rem 0 0">Tap the friend you want to be.</p></div>
+        <div class="avatars" id="avatars" role="radiogroup" aria-label="Choose your explorer"></div>
+      </div>
+
+      <div class="journey" id="journey" aria-label="Adventure worlds"></div>
+      <p class="muted center how">🎮 <b>How to play:</b> walk with the arrow keys or W-A-S-D, or tap the ground. Tap a friend with a 💬 above them to talk. On a phone, use the arrow pad.</p>
+    </section>
+
+    <!-- Play view -->
+    <section id="play" hidden>
+      <div class="hud card" style="--sh:var(--sky)">
+        <button class="btn small white" id="back">🗺️ Map</button>
+        <div class="hud-mid"><b id="hudTitle"></b><span id="hudObj">…</span></div>
+        <div class="progress mini" id="hudProg" role="progressbar" aria-label="Goal progress" aria-valuemin="0" hidden><i></i></div>
+      </div>
+
+      <div class="screen" id="screen">
+        <canvas id="cv" aria-label="Adventure world. Use arrow keys or tap to walk."></canvas>
+        <div class="flash" id="flash" role="status" aria-live="polite"></div>
+
+        <div class="dlg" id="dlg" role="dialog" aria-modal="false" aria-labelledby="dWho" hidden>
+          <div class="d-who" id="dWho"></div>
+          <p class="d-txt" id="dTxt"></p>
+          <div class="d-scroll" id="dScroll" hidden>
+            <div class="d-ref"><span id="dRef"></span> <span class="d-ver" id="dVer"></span></div>
+            <p id="dScrollTxt"></p>
+          </div>
+          <div class="d-btns"><button class="btn small sky" id="dRead" aria-label="Read this out loud">🔊</button><span class="d-spacer"></span><span id="dBtns" class="d-btns-in"></span></div>
+        </div>
+
+        <div class="finish" id="finish" hidden>
+          <div class="card pop" style="--sh:var(--mint)">
+            <h2 id="fTitle"></h2>
+            <p class="muted">You earned a new journey badge! Here's your memory verse:</p>
+            <p class="f-mem" id="fMem"></p>
+            <div class="row center">
+              <a class="btn mint" id="fPractice" href="game.html">⌨️ Practice it</a>
+              <a class="btn pink" id="fColor" href="studio.html">🎨 Color it</a>
+              <button class="btn sky" id="fMap">🗺️ Back to the map</button>
+              <button class="btn" id="fNext">Next world ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Touch controls">
+        <div class="dpad" role="group" aria-label="Move">
+          <button data-dir="0,-1" class="up" aria-label="Up">▲</button>
+          <button data-dir="-1,0" class="left" aria-label="Left">◀</button>
+          <button data-dir="1,0" class="right" aria-label="Right">▶</button>
+          <button data-dir="0,1" class="dn" aria-label="Down">▼</button>
+        </div>
+        <button class="btn act" id="actBtn" aria-label="Talk or interact">💬 Talk</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/worlds.js"></script>
+  <script src="js/adventure.js"></script>
+</body>
+</html>

@@ -27,6 +27,7 @@
       <div class="row ${extra ? "center" : ""}" style="margin-top:1rem">
         <button class="btn small sky" data-say>🔊 Read to me</button>
         <a class="btn small mint" href="game.html?ref=${encodeURIComponent(p.id)}">⌨️ Learn it</a>
+        <a class="btn small pink" href="studio.html?ref=${encodeURIComponent(p.id)}">🎨 Color it</a>
       </div></div>`;
   }
 

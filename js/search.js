@@ -63,6 +63,7 @@
           <div class="row">
             <button class="btn small sky" data-say="${i}">🔊 Read</button>
             <a class="btn small mint" href="game.html?ref=${encodeURIComponent(p.id)}">⌨️ Practice</a>
+            <a class="btn small pink" href="studio.html?ref=${encodeURIComponent(p.id)}">🎨 Color it</a>
           </div>
         </article>`).join("") + `</div>`;
     }

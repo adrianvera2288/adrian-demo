@@ -24,6 +24,7 @@
           <div class="row actions">
             <button class="btn sky" id="say">🔊 Read to me</button>
             <a class="btn mint" href="game.html?ref=${encodeURIComponent(v.passage_id)}">⌨️ Learn it</a>
+            <a class="btn pink" href="studio.html?ref=${encodeURIComponent(v.passage_id)}">🎨 Color it</a>
             <a class="btn pink" href="search.html?q=${encodeURIComponent(p.content.split(/\s+/).slice(0, 4).join(" "))}">🔎 More like this</a>
           </div>
         </div>`;

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verse Pals · Art Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body data-page="studio.html">
+  <header id="nav"></header>
+  <main class="page studio">
+    <div class="page-head" style="margin-bottom:1rem">
+      <h1>Art <span class="squiggle" style="--hl:var(--pink)">Studio</span></h1>
+      <p>Pick a verse, then paint it your way! Brushie will help you step by step, but you're the artist.</p>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Art steps"></ol>
+
+    <div class="studio-grid">
+      <section class="easel-col">
+        <div class="easel">
+          <div class="stage" id="stage">
+            <svg id="scene" viewBox="0 0 800 520" role="img" aria-label="Coloring page"></svg>
+            <canvas id="draw" width="1600" height="1040"></canvas>
+          </div>
+          <div class="banner" id="banner">
+            <p class="b-text" id="bText">Loading your verse…</p>
+            <p class="b-ref" id="bRef"></p>
+            <p class="b-artist" id="bArtist"></p>
+          </div>
+        </div>
+        <div class="brushie card" id="brushie" style="--sh:var(--pink)" aria-live="polite">
+          <div class="b-face" aria-hidden="true">🖌️</div>
+          <div><b>Brushie says</b><p id="tip">Pick a verse to begin!</p>
+            <div class="row"><button class="btn small pink" id="nextStep">Next step ▶</button><button class="btn small white" id="challenge">🎲 Give me a challenge</button><button class="btn small white" id="nextTip">💡 Another tip</button></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel card" style="--sh:var(--sun)">
+        <div class="p-sec">
+          <h3>📖 Your verse</h3>
+          <select id="verseSel" class="field sel" aria-label="Choose a verse"></select>
+          <h3>🖼️ Your scene</h3>
+          <div class="scenes" id="sceneBtns" role="group" aria-label="Choose a scene"></div>
+        </div>
+
+        <div class="p-sec">
+          <h3>🧰 Tools</h3>
+          <div class="tools" id="tools" role="group" aria-label="Tools">
+            <button data-tool="bucket" class="tool on" aria-pressed="true"><span>🪣</span>Fill</button>
+            <button data-tool="brush" class="tool" aria-pressed="false"><span>🖌️</span>Draw</button>
+            <button data-tool="rainbow" class="tool" aria-pressed="false"><span>🌈</span>Rainbow</button>
+            <button data-tool="stamp" class="tool" aria-pressed="false"><span>⭐</span>Stamp</button>
+            <button data-tool="eraser" class="tool" aria-pressed="false"><span>🧽</span>Erase</button>
+            <button data-tool="pick" class="tool" aria-pressed="false"><span>💧</span>Pick</button>
+          </div>
+          <label class="size">Size <input type="range" id="size" min="2" max="40" value="10" aria-label="Brush size"></label>
+          <div class="stamps" id="stamps" hidden></div>
+          <h3 style="margin-top:.8rem">🎭 Fill style</h3>
+          <div class="pats" id="pats" role="group" aria-label="Fill style"></div>
+        </div>
+
+        <div class="p-sec">
+          <h3>🎨 Colors</h3>
+          <div class="moods" id="moods" role="group" aria-label="Palettes"></div>
+          <div class="swatches" id="swatches"></div>
+          <div class="row" style="margin-top:.5rem"><label class="mix">Mix your own <input type="color" id="custom" value="#ff6f61" aria-label="Pick any color"></label><span class="muted" id="used">0 colors used</span></div>
+        </div>
+
+        <div class="p-sec">
+          <h3>🏷️ Verse label</h3>
+          <div class="row"><span class="muted">Paper</span><div class="swatches mini" id="bgSw"></div></div>
+          <div class="row"><span class="muted">Letters</span><div class="swatches mini" id="fgSw"></div></div>
+          <div class="row"><span class="muted">Style</span>
+            <select id="fontSel" class="field sel small" aria-label="Letter style"><option value="round">Round &amp; friendly</option><option value="script">Fancy script</option></select>
+            <select id="frameSel" class="field sel small" aria-label="Frame"><option value="solid">Solid frame</option><option value="dashed">Dashed frame</option><option value="dotted">Dotted frame</option><option value="none">No frame</option></select></div>
+          <input id="artist" class="field" maxlength="24" placeholder="Sign your name (artist)" aria-label="Artist name">
+        </div>
+
+        <div class="p-sec actions">
+          <div class="row"><button class="btn small white" id="undo">↩️ Undo</button><button class="btn small white" id="redo">↪️ Redo</button><button class="btn small white" id="clear">🗑️ Start over</button></div>
+          <div class="row" style="margin-top:.7rem"><button class="btn mint" id="save">💾 Save to My Gallery</button><button class="btn sky" id="download">⬇️ Download picture</button></div>
+        </div>
+      </aside>
+    </div>
+
+    <h2 class="section-title">🖼️ My Gallery</h2>
+    <div id="gallery" class="grid thumbs-big"></div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/studio-scenes.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
