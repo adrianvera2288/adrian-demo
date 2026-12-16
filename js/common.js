@@ -90,6 +90,9 @@
     { id: 1932, abbr: "FBV", name: "Free Bible Version", blurb: "Everyday words, like how we talk." },
     { id: 12, abbr: "ASV", name: "American Standard Version", blurb: "Old-fashioned words from long ago." },
     { id: 2660, abbr: "LSV", name: "Literal Standard Version", blurb: "Follows the original words closely." },
+    { id: 110, abbr: "NIrV", name: "New International Reader's Version", blurb: "Short, simple sentences made for young readers.", by: "Biblica" },
+    { id: 111, abbr: "NIV", name: "New International Version", blurb: "A very popular Bible in clear, modern English.", by: "Biblica" },
+    { id: 2530, abbr: "PEV", name: "Plain English Version", blurb: "Told in plain, storytelling English, with Aboriginal Australian English wording.", by: "Wycliffe Bible Translators" },
   ];
   const Versions = {
     list: VERSIONS,

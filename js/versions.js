@@ -7,7 +7,7 @@
     const on = v.id === Versions.currentId();
     return `<article class="card ver ${on ? "on" : ""} pop" data-id="${v.id}">
       <div class="row" style="justify-content:space-between"><h3>${esc(v.name)}</h3><span class="tag" style="background:var(--sun)">${esc(v.abbr)}</span></div>
-      <p class="muted">${esc(v.blurb)}</p>
+      <p class="muted">${esc(v.blurb)}</p>${v.by ? `<p class="muted" style="margin:0;font-size:.85rem">From ${esc(v.by)}</p>` : ""}
       <p class="sample ${locked ? "lock" : ""}">${locked ? "🔒 This Bible isn't ready yet." : "“" + esc(sample) + "”"}</p>
       <button class="btn ${on ? "mint" : ""}" data-pick="${v.id}" ${locked ? "disabled" : ""}>${on ? "✅ Using this one" : "Use this Bible"}</button>
     </article>`;
